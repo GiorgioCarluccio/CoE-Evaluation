@@ -1,6 +1,9 @@
 # Assegnazione attività · OpenEconomics
 
-Live dashboard to allocate people to activities, with shared real-time state. Each activity card keeps assigned people visible: choose **+ Persona** to assign someone and use the **x** beside a name to remove that assignment. Search and status filters make workload easy to scan.
+Live dashboard to allocate people to activities, with shared real-time state. Each activity card keeps assigned people visible: choose **+ Persona** to assign someone and use the **x** beside a name to remove that assignment. Search and filters (status, activities without people) make workload easy to scan. Assignment, status and archive changes can be undone from the message that appears for a few seconds afterwards.
+
+Use **Gestisci attività** to add, rename, move to another sector, archive or restore activities. Archiving hides an activity but keeps its people and status; only archived activities can be deleted permanently.
+
 The published page is [`index.html`](index.html).
 
 - **Viewers**: open the public URL and see the current allocation, updating live.
@@ -65,6 +68,13 @@ Share that URL with external users for read/monitor; they can also edit (open ed
 
 - The old standalone file `OE_attività_risorse.html` is kept as a backup; it is **not**
   shared-state. The live, synced version is `index.html`.
-- State is stored in the database under `allocation/v3` as `{ placements, statuses, updatedAt }`.
+- State is stored in the database under `allocation/v4` as `{ createdAt, activities }`, where each activity is
+  `{ name, area, status, order, archived, people }`. Each change saves only the fields it touches, so
+  simultaneous edits do not overwrite each other.
+- `allocation/v4` is created automatically from `allocation/v3` the first time the new page is opened.
+  `v3` is then left untouched as a backup and is no longer read.
+- Activities are managed in the page. The `SEED` list in `index.html` is only used for that first copy;
+  people and sectors are still defined in the code.
+- A log of changes is kept in `allocation/history`.
 - The status pill in the header shows: *sincronizzato* (synced), *salvataggio…* (saving),
-  or *offline* (network/rules issue — changes fall back to local storage).
+  *non connesso* (no connection) or *salvato in questo browser* (local-only mode, changes are not shared).
