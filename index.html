@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Assegnazione attività | OpenEconomics</title>
+  <title>Evaluation Center of Excellence | OpenEconomics</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..700&family=Hedvig+Letters+Serif&display=swap" rel="stylesheet">
@@ -64,6 +64,14 @@
     .add-person{height:32px;border:1px solid var(--brand);padding:0 10px;background:#fff;color:var(--brand);font-size:15px;font-weight:600}.add-person:hover{background:var(--lime);border-color:var(--lime);color:#000}.empty-note{color:var(--text)}
     .empty-state{margin:32px var(--gutter);padding:40px 24px;background:var(--tint)}.empty-state p{margin:0 0 16px;font:400 24px/1.2 var(--serif);color:var(--deep)}.manager-list .empty-state{margin:0}
 
+    /* Rings view */
+    .rings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(24px,3vw,72px);padding:34px var(--gutter) 64px}.ring h2{margin:0 0 4px;font:400 27px/1.1 var(--serif);color:var(--deep)}.ring-note{min-height:3em;margin:0 0 12px;color:var(--text)}.ring-note b{color:#000;font-weight:600}
+    .ring-plot{position:relative;width:min(100%,max(560px,calc(100vh - 150px)));margin:0 auto}.ring svg{display:block;width:100%;height:auto;overflow:visible}
+    .slice{cursor:pointer;outline:none}.slice path{stroke:#fff;stroke-width:2.5;fill:var(--deep);transition:opacity .15s}.slice text{fill:#fff;font-weight:500;text-anchor:middle;pointer-events:none;transition:opacity .15s}
+    .slice.act path{fill:var(--shade)}.slice.act[data-status="early-stage"] path{fill:#f8f4ff;stroke:#8742ff;stroke-width:2}.slice.act[data-status="early-stage"] text,.slice.act[data-status="iniziata"] text{fill:#000}.slice.leaf path{fill:var(--tint)}.slice.leaf text{fill:var(--deep)}
+    .slice.dim path{opacity:.16}.slice.dim text{opacity:.25}.slice.hot path{fill:var(--lime)!important}.slice.hot text{fill:#000!important}.slice:focus-visible path{stroke:#000;stroke-width:5}
+    .ring-centre{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;width:21%;aspect-ratio:1;border:0;border-radius:50%;padding:4px;background:#fff;color:var(--deep);text-align:center;line-height:1.1}.ring-centre b{font:400 clamp(22px,3vw,52px)/1 var(--serif)}.ring-centre span{font-size:14px;color:var(--text)}.ring-centre.zoomed b{max-width:100%;max-height:5.6em;overflow:hidden;font:600 clamp(11px,.95vw,18px)/1.12 var(--sans);overflow-wrap:anywhere}.ring-centre.zoomed span{margin-top:4px;color:var(--brand);text-decoration:underline;text-underline-offset:3px}.ring-centre:enabled:hover{background:var(--lime)}
+
     .picker{position:fixed;z-index:20;display:flex;flex-direction:column;width:min(330px,calc(100vw - 24px));border:1px solid var(--deep);background:#fff;box-shadow:0 14px 34px rgba(39,0,101,.24)}.picker-title{padding:12px 14px;background:var(--deep);color:#fff;font-weight:600;line-height:1.25}.picker-list{min-height:0;overflow-y:auto;overscroll-behavior:contain}.picker-option{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;border:0;border-bottom:1px solid #e7e7e7;padding:8px 14px;background:#fff;text-align:left}.picker-option:hover,.picker-option:focus-visible{background:var(--tint);outline-offset:-3px}.picker-option:disabled{color:#6e6e6e;cursor:default}.picker-option small{margin-left:auto;color:var(--text);font-size:14px}
     .toast{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:18px;max-width:min(460px,calc(100vw - 28px));padding:14px 18px;background:#000;color:#fff;visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity .18s,transform .18s,visibility .18s}.toast.show{visibility:visible;opacity:1;transform:none}.toast button{border:0;padding:4px 0;background:none;color:var(--lime);font-weight:700;text-decoration:underline;text-underline-offset:4px}
 
@@ -71,8 +79,8 @@
     .activity-form{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto;gap:12px;align-items:end}.activity-form label{display:grid;gap:5px;font-size:15px}.activity-form input,.activity-form select{width:100%;height:42px;padding:8px 10px;border:1px solid #6e6e6e;background:#fff}.activity-form .button{height:42px}.form-actions,.row-actions{display:flex;gap:8px}.form-error{grid-column:1/-1;margin:0;color:var(--danger);font-weight:600}
     #addForm{padding:18px 24px;background:var(--tint)}.manager-tabs{display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding:14px 24px;border-bottom:1px solid var(--deep)}.manager-tabs .button{margin-left:auto}.manager-list{flex:1;min-height:0;overflow-y:auto;padding:0 24px 24px}.manager-row{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid #e7e7e7}.manager-row .activity-form{flex:1}.manager-info{flex:1;min-width:0}.manager-info b{display:block;font-size:17px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}.manager-info span{display:block;color:var(--text);font-size:15px}.manager-row .button{padding:7px 12px}
 
-    @media(min-width:1000px) and (max-width:1399px){.filters{order:1;flex-basis:100%}}
-    @media(max-width:999px){.load{grid-template-columns:minmax(0,1fr)}.intro{padding-right:0}.views{display:none}.toolbar{gap:12px}.search{flex-basis:100%;max-width:none}.filters{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(-1*var(--gutter));padding:0 var(--gutter) 4px;scrollbar-width:thin}}
+    @media(min-width:1000px) and (max-width:1559px){.filters{order:1;flex-basis:100%}}
+    @media(max-width:999px){.load{grid-template-columns:minmax(0,1fr)}.intro{padding-right:0}.views{margin-left:0}.views [data-view-mode="matrix"]{display:none}.rings{grid-template-columns:minmax(0,1fr)}.ring-plot{width:min(100%,720px)}.ring-centre b{font-size:clamp(22px,6vw,44px)}.ring-centre.zoomed b{font-size:clamp(10px,2.6vw,16px)}.ring-centre span{font-size:clamp(11px,2.2vw,14px)}.toolbar{gap:12px}.search{flex-basis:100%;max-width:none}.filters{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(-1*var(--gutter));padding:0 var(--gutter) 4px;scrollbar-width:thin}}
     @media(max-width:699px){.sector{grid-template-columns:minmax(0,1fr);gap:16px;padding:26px 0}.sync{font-size:0;gap:0}.sync i{width:10px;height:10px}.topbar{gap:14px}.logo img{height:18px}.intro{padding-bottom:16px}.person-count{font-size:17px}.person-name{font-size:14px;height:136px}.chip button{width:36px;height:38px}.add-person{height:38px}.activity-form{grid-template-columns:minmax(0,1fr)}.manager-row{flex-direction:column;align-items:stretch;gap:10px}.manager-head,#addForm,.manager-tabs{padding-left:16px;padding-right:16px}.manager-list{padding:0 16px 16px}.toast{left:14px;right:14px;bottom:14px;justify-content:space-between}}
     @media(prefers-reduced-motion:reduce){.rise .stack{animation:none}.toast{transition:none}}
   </style>
@@ -81,13 +89,14 @@
   <header class="dark">
     <div class="topbar"><a class="logo" href="https://www.openeconomics.eu"><img src="assets/logo-white.svg" alt="OpenEconomics" width="190" height="24"></a><div class="sync" id="saveind"><i></i><span id="savetxt">connessione…</span></div><button class="button pop" id="openManager" type="button" disabled>Gestisci attività</button></div>
     <div class="setup-banner" id="setupBanner" hidden>Modalità locale: le modifiche restano su questo browser e non sono condivise.</div>
-    <div class="load"><div class="intro"><h1>Assegnazione attività</h1><p id="summary">Caricamento…</p><div class="alerts" id="alerts"></div></div><div class="people rise" id="people" role="group" aria-label="Attività per persona: scegli una persona per vedere solo le sue"></div></div>
+    <div class="load"><div class="intro"><h1>Evaluation Center of Excellence</h1><p id="summary">Caricamento…</p><div class="alerts" id="alerts"></div></div><div class="people rise" id="people" role="group" aria-label="Attività per persona: scegli una persona per vedere solo le sue"></div></div>
   </header>
   <main>
-    <div class="toolbar"><label class="search"><input id="taskSearch" type="search" placeholder="Cerca un'attività o una persona" aria-label="Cerca un'attività o una persona" autocomplete="off"></label><div class="filters" id="filters" role="group" aria-label="Filtra attività"></div><button class="picked-chip" id="clearPerson" type="button" hidden></button><div class="views" role="group" aria-label="Vista"><button type="button" data-view-mode="matrix">Griglia</button><button type="button" data-view-mode="cards">Schede</button></div></div>
+    <div class="toolbar"><label class="search"><input id="taskSearch" type="search" placeholder="Cerca un'attività o una persona" aria-label="Cerca un'attività o una persona" autocomplete="off"></label><div class="filters" id="filters" role="group" aria-label="Filtra attività"></div><button class="picked-chip" id="clearPerson" type="button" hidden></button><div class="views" role="group" aria-label="Vista"><button type="button" data-view-mode="matrix">Griglia</button><button type="button" data-view-mode="cards">Schede</button><button type="button" data-view-mode="rings">Cerchi</button></div></div>
     <div class="empty-state" id="noResults" hidden><p>Nessuna attività corrisponde alla ricerca o ai filtri.</p><button class="button primary" id="resetFilters" type="button">Mostra tutte le attività</button></div>
     <table class="matrix" id="matrix" hidden><caption class="sr-only">Persone assegnate a ogni attività. Usa le frecce per spostarti fra le celle e Invio per assegnare o rimuovere una persona.</caption></table>
     <div class="cards" id="cards" hidden></div>
+    <div class="rings" id="rings" hidden><section class="ring" data-ring="markets"><h2>Dai mercati alle persone</h2><p class="ring-note"></p><div class="ring-plot"><svg viewBox="-500 -500 1000 1000" role="group" aria-label="Dai mercati alle persone"></svg><button class="ring-centre" type="button"></button></div></section><section class="ring" data-ring="people"><h2>Dalle persone alle attività</h2><p class="ring-note"></p><div class="ring-plot"><svg viewBox="-500 -500 1000 1000" role="group" aria-label="Dalle persone alle attività"></svg><button class="ring-centre" type="button"></button></div></section></div>
   </main>
   <div class="picker" id="personPicker" role="dialog" aria-label="Assegna una persona" hidden></div>
   <dialog class="manager" id="manager" aria-labelledby="managerTitle"><div class="manager-body">
@@ -254,14 +263,14 @@
     function hideToast(){$("toast").classList.remove("show");undoAction=null;}
 
     // --- Board ----------------------------------------------------------------
-    // Two views of the same data: a people-by-activities grid on wide screens,
-    // and cards (always used on narrow ones).
+    // Three views of the same data: a people-by-activities grid (wide screens only),
+    // cards, and two linked sunburst charts.
     const AREAS=[...SECTORS,{id:INTERNAL,name:AREA_LABEL[INTERNAL],partners:[]}];
     const FILTERS=[{id:"all",label:"Tutte",test:()=>true},...STATUSES.map(s=>({id:s.id,label:s.label,status:true,test:a=>a.status===s.id})),{id:"unassigned",label:"Senza persone",test:a=>!a.people.length}];
     const taskMatches=a=>FILTERS.find(f=>f.id===activeFilter).test(a)&&(!pickedPerson||a.people.includes(pickedPerson))&&(!searchTerm||fold(a.name+" "+a.people.map(personName).join(" ")).includes(searchTerm));
     const wide=matchMedia("(min-width:1000px)");
-    let view=localStorage.getItem("oe-view")==="cards"?"cards":"matrix",pickedPerson=null,roving={id:null,person:PEOPLE[0]};
-    const isMatrix=()=>wide.matches&&view==="matrix";
+    let view=["cards","rings"].find(v=>v===localStorage.getItem("oe-view"))||"matrix",pickedPerson=null,roving={id:null,person:PEOPLE[0]};
+    const mode=()=>view==="matrix"&&!wide.matches?"cards":view;
     const rows=new Map(),cards=new Map(),blocks={};
     const statusField=(a,name)=>'<div class="status-field" data-status="'+a.status+'"><span class="swatch"></span><select class="status-select" data-key="status" aria-label="Stato di '+name+'">'+STATUSES.map(s=>'<option value="'+s.id+'"'+(s.id===a.status?" selected":"")+">"+s.label+"</option>").join("")+"</select></div>";
 
@@ -313,16 +322,17 @@
     }
     function lightColumn(p){if(lightColumn.p===p)return;lightColumn.p=p;$("matrix").querySelectorAll(".lit").forEach(c=>c.classList.remove("lit"));if(p)$("matrix").querySelectorAll('[data-col="'+p+'"]').forEach(c=>c.classList.add("lit"));}
     function renderBoard(){
-      const visible=current().filter(taskMatches),filtering=activeFilter!=="all"||!!searchTerm||!!pickedPerson,matrix=isMatrix(),map=matrix?rows:cards;
+      const visible=current().filter(taskMatches),filtering=activeFilter!=="all"||!!searchTerm||!!pickedPerson,shown=mode(),matrix=shown==="matrix",map=matrix?rows:cards,none=filtering&&!visible.length;
       const focusId=document.activeElement?.closest?.("[data-task]")?.dataset.task,focusKey=document.activeElement?.dataset?.key||"add";
       [rows,cards].forEach(m=>m.forEach((_,id)=>{if(!activities[id]||activities[id].archived)m.delete(id);}));
-      AREAS.forEach(s=>{
+      if(shown!=="rings")AREAS.forEach(s=>{
         const b=blocks[s.id],list=visible.filter(a=>a.area===s.id),hide=!list.length&&(filtering||s.id===INTERNAL);
         if(matrix){b.body.hidden=hide;fill(b.body,[b.head,...(list.length?list.map(renderRow):[b.emptyRow])]);}
         else{b.block.hidden=hide;fill(b.tasks,list.length?list.map(renderCard):[b.empty]);}
       });
-      $("noResults").hidden=!filtering||!!visible.length;$("matrix").hidden=!matrix||(filtering&&!visible.length);$("cards").hidden=matrix||(filtering&&!visible.length);
-      document.querySelectorAll("[data-view-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.viewMode===view));
+      $("noResults").hidden=!filtering||!!visible.length;$("matrix").hidden=!matrix||none;$("cards").hidden=shown!=="cards"||none;$("rings").hidden=shown!=="rings"||none;
+      if(shown==="rings"&&!none)renderRings();
+      document.querySelectorAll("[data-view-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.viewMode===shown));
       if(matrix){
         $("matrix").querySelectorAll(".picked").forEach(c=>c.classList.remove("picked"));
         if(pickedPerson)$("matrix").querySelectorAll('[data-col="'+pickedPerson+'"]').forEach(c=>c.classList.add("picked"));
@@ -343,17 +353,149 @@
         b.querySelector(".person-count").textContent=n;b.classList.toggle("idle",!n);b.setAttribute("aria-pressed",p===pickedPerson);b.setAttribute("aria-label",personName(p)+", "+nAct(n));
         while(stack.children.length<n)stack.append(document.createElement("i"));while(stack.children.length>n)stack.lastChild.remove();
       });
-      $("summary").textContent=nAct(list.length)+", "+count(counts.filter(n=>n).length,"persona al lavoro","persone al lavoro")+", "+count(counts.reduce((a,b)=>a+b,0),"assegnazione","assegnazioni");
+      $("summary").textContent="Assegnazione attività: "+nAct(list.length)+", "+count(counts.filter(n=>n).length,"persona al lavoro","persone al lavoro")+", "+count(counts.reduce((a,b)=>a+b,0),"assegnazione","assegnazioni");
       $("alerts").innerHTML=(empty?'<button type="button" data-alert="unassigned">'+nAct(empty)+" senza persone</button>":"")+(done?'<button type="button" data-alert="done">'+nAct(done)+" da archiviare</button>":"");
     }
     function renderAll(){
       if(!ready)return;
       renderBoard();renderFilters();renderLoad();
-      if(openPicker){if(activities[openPicker]&&!activities[openPicker].archived&&!isMatrix()&&cards.get(openPicker)?.isConnected){renderPicker();positionPicker();}else closePicker();}
+      if(openPicker){if(activities[openPicker]&&!activities[openPicker].archived&&mode()==="cards"&&cards.get(openPicker)?.isConnected){renderPicker();positionPicker();}else closePicker();}
       if($("manager").open)renderManager();
     }
     function setFilter(id){activeFilter=id;renderAll();}
     function resetSearch(){searchTerm="";$("taskSearch").value="";pickedPerson=null;}
+
+    // --- Rings (sunburst) view ------------------------------------------------
+    // "markets": sector > activity > people. "people": person > activities.
+    // One slice width is one assignment. Click a slice to enlarge it, click the
+    // centre to go back. Pointing at a slice shows what it is linked to in both charts.
+    const SVG="http://www.w3.org/2000/svg",TAU=Math.PI*2;
+    const RINGS={markets:{radii:[116,212,374,490],all:"Tutti i mercati"},people:{radii:[140,292,490],all:"Tutte le persone"}};
+    // Used when a slice is too small for the full market name.
+    const SHORT_AREA={"pac-pal-centro-sud":"PAC Sud","pal-nord":"Nord","sport-finance-culture":"Sport","enel-terna":"Enel","industry-utilities":"Ind.","european-union":"UE",[INTERNAL]:"Int."};
+    const RING_HINT="Passa su una fetta per vedere i collegamenti. Cliccala per ingrandirla.";
+    const calm=matchMedia("(prefers-reduced-motion:reduce)"),pen=document.createElement("canvas").getContext("2d");
+    const chartMatches=a=>{const p=pickedPerson;pickedPerson=null;const ok=taskMatches(a);pickedPerson=p;return ok;};
+    function ringData(kind){
+      const list=current().filter(chartMatches),pair=(a,p)=>a.id+"|"+p;
+      if(kind==="markets")return AREAS.map(s=>({key:"s:"+s.id,label:s.name,area:s,kids:list.filter(a=>a.area===s.id).map(a=>({key:"a:"+a.id,label:a.name,act:a,kids:a.people.map(p=>({key:"a:"+a.id+"|"+p,label:p,person:p,act:a,links:[pair(a,p)]})),links:[pair(a,"")]}))})).filter(s=>s.kids.length);
+      return PEOPLE.map(p=>({key:"p:"+p,label:personName(p),person:p,kids:list.filter(a=>a.people.includes(p)).map(a=>({key:"p:"+p+"|"+a.id,label:a.name,act:a,person:p,links:[pair(a,p)]}))})).filter(p=>p.kids.length);
+    }
+    function buildRings(){
+      Object.entries(RINGS).forEach(([kind,r])=>{
+        r.box=document.querySelector('[data-ring="'+kind+'"]');r.svg=r.box.querySelector("svg");r.centre=r.box.querySelector(".ring-centre");r.note=r.box.querySelector(".ring-note");
+        r.nodes=[];r.zoom=null;r.view=[0,1];r.els=new Map();r.roving=null;
+        const node=e=>r.nodes.find(n=>n.key===e.target.closest?.("[data-slice]")?.dataset.slice);
+        r.svg.addEventListener("click",e=>{const n=node(e);if(n)enterSlice(kind,n);});
+        r.svg.addEventListener("pointerover",e=>linkSlices(node(e)));r.svg.addEventListener("pointerleave",()=>linkSlices(null));
+        r.svg.addEventListener("focusin",e=>{const n=node(e);if(n){r.roving=n.key;syncSlices(r);if(e.target.matches(":focus-visible"))linkSlices(n);}});
+        r.svg.addEventListener("focusout",()=>linkSlices(null));
+        r.svg.addEventListener("keydown",e=>{
+          const n=node(e);if(!n)return;
+          if(e.key==="Enter"||e.key===" "){e.preventDefault();enterSlice(kind,n);return;}
+          if(e.key==="Escape"){zoomRing(kind,null);return;}
+          const shown=r.nodes.filter(m=>m.shown),peers=shown.filter(m=>m.depth===n.depth),i=peers.indexOf(n);
+          const to={ArrowRight:peers[(i+1)%peers.length],ArrowLeft:peers[(i-1+peers.length)%peers.length],ArrowDown:shown.find(m=>m.parent===n),ArrowUp:n.parent}[e.key];
+          if(e.key.startsWith("Arrow")){e.preventDefault();if(to?.shown)r.els.get(to.key).focus({preventScroll:true});}
+        });
+        r.centre.addEventListener("click",()=>{const n=r.nodes.find(m=>m.key===r.zoom);zoomRing(kind,n?.parent?.key||null);});
+        new ResizeObserver(()=>{if(!$("rings").hidden)drawRing(r);}).observe(r.svg);
+      });
+    }
+    function renderRings(){
+      const focused=document.activeElement?.dataset?.slice;
+      Object.entries(RINGS).forEach(([kind,r])=>{
+        const tree=ringData(kind),nodes=[],size=n=>n.kids?.length?n.kids.reduce((s,k)=>s+size(k),0):1,total=tree.reduce((s,n)=>s+size(n),0)||1;
+        const walk=(n,x,depth,parent)=>{
+          const node={...n,depth,parent,x0:x/total,x1:(x+size(n))/total,links:[...(n.links||[])]};nodes.push(node);
+          let at=x;(n.kids||[]).forEach(k=>{const kid=walk(k,at,depth+1,node);node.links.push(...kid.links);at+=size(k);});return node;
+        };
+        let x=0;tree.forEach(n=>{walk(n,x,0,null);x+=size(n);});
+        r.nodes=nodes;r.total=tree.length;
+        const keep=new Set(nodes.map(n=>n.key));r.els.forEach((el,key)=>{if(!keep.has(key)){el.remove();r.els.delete(key);}});
+        nodes.forEach(n=>{
+          let g=r.els.get(n.key);
+          if(!g){g=document.createElementNS(SVG,"g");g.dataset.slice=n.key;g.setAttribute("role","button");g.setAttribute("tabindex","-1");g.append(document.createElementNS(SVG,"path"),document.createElementNS(SVG,"text"));r.els.set(n.key,g);r.svg.append(g);}
+          const type=n.act&&!(r===RINGS.markets&&n.person)?"act":n.person&&n.act?"leaf":"root";
+          g.setAttribute("class","slice "+type);if(type==="act")g.dataset.status=n.act.status;
+          g.setAttribute("aria-label",describeSlice(n).join(". "));
+        });
+        // Outlined slices go last, so their neighbours do not cover the outline.
+        nodes.filter(n=>n.act?.status==="early-stage").forEach(n=>r.svg.append(r.els.get(n.key)));
+        if(r.els.has(focused))r.els.get(focused).focus({preventScroll:true});
+        const focus=nodes.find(n=>n.key===r.zoom);if(!focus)r.zoom=null;
+        cancelAnimationFrame(r.frame);r.view=focus?[focus.x0,focus.x1]:[0,1];drawRing(r);
+      });
+      linkSlices(null);
+    }
+    function describeSlice(n){
+      if(n.act&&n.person)return [personName(n.person),n.act.name,STATUS_LABEL[n.act.status]];
+      if(n.act)return [n.act.name,AREA_LABEL[n.act.area],STATUS_LABEL[n.act.status],n.act.people.map(personName).join(", ")||"Nessuna persona"];
+      if(n.person)return [personName(n.person),nAct(n.kids.length)];
+      return [n.label,nAct(n.kids.length)+", "+count(n.links.filter(l=>!l.endsWith("|")).length,"assegnazione","assegnazioni"),...(n.area.partners.length?["Partner: "+n.area.partners.join(", ")]:[])];
+    }
+    function arcPath(a0,a1,r0,r1){
+      a1=Math.min(a1,a0+TAU-1e-4);const big=a1-a0>Math.PI?1:0,at=(a,r)=>(Math.sin(a)*r).toFixed(2)+" "+(-Math.cos(a)*r).toFixed(2);
+      return "M"+at(a0,r1)+"A"+r1+" "+r1+" 0 "+big+" 1 "+at(a1,r1)+"L"+at(a1,r0)+"A"+r0+" "+r0+" 0 "+big+" 0 "+at(a0,r0)+"Z";
+    }
+    // Wrap a label into the lines a slice can hold; null when not even one fits.
+    function fitLabel(text,depth,arc,size){
+      const max=Math.min(4,Math.floor(arc/(size*1.12)));if(max<1)return null;
+      pen.font="500 "+size+"px "+getComputedStyle(document.body).fontFamily;
+      const w=t=>pen.measureText(t).width,lines=[""];
+      const clip=t=>{if(w(t)<=depth)return t;while(t.length>1&&w(t+"…")>depth)t=t.slice(0,-1).trimEnd();return t+"…";};
+      for(const word of text.split(" ")){const last=lines.length-1,next=(lines[last]+" "+word).trim();if(w(next)<=depth||!lines[last]||lines.length===max)lines[last]=next;else lines.push(word);}
+      return lines.map(clip);
+    }
+    function drawRing(r){
+      const width=r.svg.clientWidth;if(!width)return;
+      const size=(width<520?11:width<800?12:14)*1000/width,[v0,v1]=r.view,scale=TAU/(v1-v0),clipped=l=>!l||l.some(t=>t.endsWith("…"));
+      const fit=(n,t,pad=.7)=>{const arc=Math.min(TAU,(n.x1-v0)*scale)-Math.max(0,(n.x0-v0)*scale),r0=r.radii[n.depth];return arc<1e-3||(arc>TAU*.98&&n.kids?.length)?null:fitLabel(t,r.radii[n.depth+1]-r0-size*pad,arc*r0*1.04,size);};
+      // People on the outer ring: full names only if every one fits, otherwise initials.
+      const leaves=r.nodes.filter(n=>n.label===n.person&&n.x1>v0+1e-6&&n.x0<v1-1e-6),fullNames=leaves.every(n=>!clipped(fit(n,personName(n.person))));
+      r.nodes.forEach(n=>{
+        const g=r.els.get(n.key),a0=Math.max(0,(n.x0-v0)*scale),a1=Math.min(TAU,(n.x1-v0)*scale),arc=a1-a0;
+        n.shown=arc>1e-3;g.style.display=n.shown?"":"none";if(!n.shown)return;
+        const r0=r.radii[n.depth],r1=r.radii[n.depth+1],mid=(a0+a1)/2,rm=(r0+r1)/2,[path,text]=g.children;
+        path.setAttribute("d",arcPath(a0,a1,r0,r1));
+        let lines=fit(n,n.label===n.person&&fullNames?personName(n.person):n.label);
+        if(n.area&&clipped(lines))lines=fit(n,SHORT_AREA[n.area.id],.2);
+        if(!n.act&&n.person&&width<520&&clipped(lines))lines=fit(n,n.person);
+        const sign=JSON.stringify(lines);
+        if(text.sign!==sign){text.sign=sign;text.replaceChildren(...(lines||[]).map(l=>{const t=document.createElementNS(SVG,"tspan");t.textContent=l;return t;}));}
+        if(!lines)return;
+        const deg=mid*360/TAU,flip=deg>180;
+        text.setAttribute("font-size",size);text.setAttribute("transform","rotate("+(deg-90)+") translate("+rm+" 0)"+(flip?" rotate(180)":""));
+        [...text.children].forEach((t,i)=>{t.setAttribute("x",0);t.setAttribute("y",(i-(lines.length-1)/2)*size*1.12+size*.34);});
+      });
+      const focus=r.nodes.find(n=>n.key===r.zoom);
+      r.centre.disabled=!focus;r.centre.innerHTML=focus?"<b>"+escapeHtml(focus.act&&!focus.person?focus.act.name:focus.label)+"</b><span>Indietro</span>":"<b>"+r.total+"</b><span>"+(r===RINGS.markets?(r.total===1?"area":"aree"):(r.total===1?"persona":"persone"))+"</span>";
+      r.centre.classList.toggle("zoomed",!!focus);r.centre.setAttribute("aria-label",focus?focus.label+". Torna indietro":r.all);
+      syncSlices(r);
+    }
+    function syncSlices(r){
+      const stop=r.nodes.find(n=>n.key===r.roving&&n.shown)||r.nodes.find(n=>n.shown);
+      r.els.forEach((g,key)=>g.setAttribute("tabindex",key===stop?.key?"0":"-1"));
+    }
+    function zoomRing(kind,key){
+      const r=RINGS[kind],n=r.nodes.find(m=>m.key===key);r.zoom=n?key:null;
+      const from=[...r.view],to=n?[n.x0,n.x1]:[0,1],start=performance.now();cancelAnimationFrame(r.frame);
+      const step=now=>{const t=calm.matches?1:Math.min(1,Math.max(0,(now-start)/520)),e=1-(1-t)**3;r.view=from.map((v,i)=>v+(to[i]-v)*e);drawRing(r);if(t<1)r.frame=requestAnimationFrame(step);};
+      step(calm.matches?start+1e4:start);
+    }
+    // The outermost slices open the matching slice in the other chart.
+    function enterSlice(kind,n){
+      if(n.act&&n.person){zoomRing(kind==="markets"?"people":"markets",kind==="markets"?"p:"+n.person:"a:"+n.act.id);return;}
+      const r=RINGS[kind];zoomRing(kind,r.zoom===n.key?n.parent?.key||null:n.key);
+    }
+    function linkSlices(n){
+      const links=n?new Set(n.links):null,hit=m=>links?m.links.some(l=>links.has(l)):pickedPerson?m.links.some(l=>l.endsWith("|"+pickedPerson)):true;
+      Object.values(RINGS).forEach(r=>{
+        r.nodes.forEach(m=>{const g=r.els.get(m.key),on=hit(m);g.classList.toggle("dim",!on);g.classList.toggle("hot",n?m.key===n.key:!!pickedPerson&&m.person===pickedPerson);});
+        const d=n?describeSlice(n):null;
+        r.note.innerHTML=d&&r.nodes.includes(n)?"<b>"+escapeHtml(d[0])+"</b> "+d.slice(1).map(escapeHtml).join(". "):RING_HINT;
+      });
+    }
 
     // --- Person picker --------------------------------------------------------
     const pickerButton=()=>cards.get(openPicker)?.querySelector('[data-key="add"]');
@@ -424,8 +566,8 @@
         resetSearch();setFilter(type);
       });
       document.querySelector("main").addEventListener("click",e=>{
-        const mode=e.target.closest("[data-view-mode]")?.dataset.viewMode;
-        if(mode){view=mode;localStorage.setItem("oe-view",mode);renderAll();return;}
+        const chosen=e.target.closest("[data-view-mode]")?.dataset.viewMode;
+        if(chosen){view=chosen;localStorage.setItem("oe-view",chosen);renderAll();return;}
         const id=e.target.closest("[data-task]")?.dataset.task;if(!id)return;
         const remove=e.target.closest("[data-remove]"),cell=e.target.closest("[data-cell]");
         if(cell){const p=cell.dataset.cell;if(activities[id].people.includes(p))removePerson(p,id);else assignPerson(p,id);return;}
@@ -485,7 +627,7 @@
       onValue(ref(db,".info/connected"),s=>{connected=!!s.val();showSync();});
       onValue(rootRef,s=>{const v=s.val();if(v?.createdAt)setReady(v.activities);else migrate(db);},()=>bootLocal());
     }
-    buildBoard();initEvents();
+    buildBoard();buildRings();initEvents();
     if(isConfigured){try{initFirebase();}catch{bootLocal();}}else bootLocal();
   </script>
 </body>
