@@ -5,7 +5,7 @@ export const isConfigured=!JSON.stringify(firebaseConfig).includes("PASTE_");
 // --- People, statuses, sectors -------------------------------------------
 export const PEOPLE=["JP","TS","LM","AB","EC","DA","FM","FC","MB","RM","SF","RS","IN","CT","DF","PM"];
 // NAMES also keeps people who left (IC), so archived activities still show them.
-export const NAMES={JP:"John Paton",TS:"Thomas Steinkuhler",LM:"Leonardo Mancini",AB:"Alessia Balla",EC:"Emanuela Chessa",DA:"Davide Antonelli",FM:"Federico Meschini",FC:"Filippo Chiacchierini",MB:"Marco Benini",RM:"Raul De Maio",SF:"Sara Fiorini",RS:"Riccardo Scialla",IC:"Ivan Ciolli",IN:"Inespia Cafaro",CT:"Chiara Tozzi",DF:"Domenico Fuoco",PM:"Pierfrancesco Mercuri"};
+export const NAMES={JP:"John Paton",TS:"Thomas Steinkuhler",LM:"Leonardo Mancini",AB:"Alessia Balla",EC:"Emanuela Chessa",DA:"Davide Antonelli",FM:"Federico Meschini",FC:"Filippo Chiacchierini",MB:"Marco Benini",RM:"Raul De Maio",SF:"Sara Fiorini",RS:"Riccardo Scialla",IC:"Ivan Ciolli",IN:"Ines Pia Cafaro",CT:"Chiara Tozzi",DF:"Domenico Fuoco",PM:"Pier Francesco Mercuri"};
 export const STATUSES=[{id:"early-stage",label:"Fase iniziale"},{id:"iniziata",label:"Iniziata"},{id:"ongoing",label:"In corso"},{id:"near-complete",label:"Quasi completata"},{id:"done",label:"Completata"}];
 export const STATUS_LABEL=Object.fromEntries(STATUSES.map(s=>[s.id,s.label]));
 export const SECTORS=[{id:"pac-pal-centro-sud",name:"PAC, PAL Centro e Sud",partners:["Nardone","Arrigoni"]},{id:"pal-nord",name:"PAL Nord",partners:["Uboldi","De Sanctis"]},{id:"sport-finance-culture",name:"Sport, Finance, Culture",partners:["Ferrarese"]},{id:"enel-terna",name:"Enel & Terna",partners:["Santarelli"]},{id:"industry-utilities",name:"Industry & utilities",partners:["Minotti"]},{id:"european-union",name:"European Union",partners:["Valenza"]}];
@@ -15,8 +15,7 @@ export const AREAS=[...SECTORS,{id:INTERNAL,name:AREA_LABEL[INTERNAL],partners:[
 export const STORE_KEY="oe-assign-state-v4"; // local-only copy
 
 export const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const SHORT_NAMES={PM:"Pier"}; // used instead of the first name
-export const personName=p=>NAMES[p]||p,firstName=p=>SHORT_NAMES[p]||personName(p).split(" ")[0],count=(n,one,many)=>n+" "+(n===1?one:many),nAct=n=>n+" attività";
+export const personName=p=>NAMES[p]||p,firstName=p=>personName(p).split(" ")[0],count=(n,one,many)=>n+" "+(n===1?one:many),nAct=n=>n+" attività";
 
 // Ignore incomplete records and unknown people, areas or statuses.
 export function parseActivities(raw){
