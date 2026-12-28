@@ -22,7 +22,7 @@
     /* Rotating statistics: slides share one grid cell, so the height never changes */
     .deck-head{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;margin-bottom:12px;padding-left:calc(var(--gap)/2)}.deck-head h2{flex:1 1 auto;margin:0;font:400 23px/1.2 var(--serif)}.deck-controls{display:flex;align-items:center;gap:14px}
     .deck-dots{display:flex}.deck-dots button{width:24px;height:28px;padding:0;border:0;background:none;display:grid;place-items:center}.deck-dots button::before{content:"";width:10px;height:10px;box-shadow:inset 0 0 0 2px var(--soft)}.deck-dots button:hover::before{background:var(--soft)}.deck-dots button[aria-current="true"]::before{background:var(--lime);box-shadow:none}
-    .deck-link{border:0;padding:3px 0;background:none;color:var(--lime);font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.deck-link:hover{text-decoration-thickness:3px}#deckPause{min-width:62px;text-align:left}.deck-link{white-space:nowrap}
+    .deck-link{border:0;padding:3px 0;background:none;color:var(--lime);font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.deck-link:hover{text-decoration-thickness:3px}.deck-link{white-space:nowrap}
     .slides{display:grid}.slide{grid-area:1/1;min-width:0;visibility:hidden;opacity:0}.slide.on{visibility:visible;opacity:1;transition:opacity .35s}.slide[data-slide="people"]{align-self:end}.slide:not([data-slide="people"]){align-self:center;padding:0 0 22px;color:#efe5ff}.slide b{color:#fff}
     .rise .stack{animation:rise .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*28ms);transform-origin:bottom}@keyframes rise{from{transform:scaleY(0)}}
 
@@ -74,7 +74,7 @@
     @media(min-width:1400px){:root{--label:clamp(390px,28vw,720px);--name:12px}.matrix thead th{height:38px}.head-pick{height:36px;padding:0 0 7px;align-items:flex-end;justify-content:center;font-size:var(--name)}.person-name{height:18px;font-size:var(--name)}.head-pick,.person-name{writing-mode:horizontal-tb;transform:none;text-align:center}}
     @media(min-width:1520px){:root{--name:13px}}@media(min-width:1680px){:root{--name:14px}}
     @media(max-width:999px){.load{grid-template-columns:minmax(0,1fr)}.intro{padding-right:0}.views{margin-left:0}.views [data-view-mode="matrix"]{display:none}.rings{grid-template-columns:minmax(0,1fr)}.ring-plot{width:min(100%,720px)}.ring-centre b{font-size:clamp(22px,6vw,44px)}.ring-centre.zoomed b{font-size:clamp(10px,2.6vw,16px)}.ring-centre span{font-size:clamp(11px,2.2vw,14px)}.toolbar{gap:12px}.search{flex-basis:100%;max-width:none}.filters{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(-1*var(--gutter));padding:0 var(--gutter) 4px;scrollbar-width:thin}}
-    @media(max-width:699px){.sector{grid-template-columns:minmax(0,1fr);gap:16px;padding:26px 0}.intro{padding-bottom:16px}.person-count{font-size:17px}.person-name{font-size:14px;height:92px}.deck-controls{gap:10px}.deck-dots button{width:22px}.deck-link{font-size:14px}#deckPause{min-width:56px}.chip button{width:36px;height:38px}.add-person{height:38px}.activity-form{grid-template-columns:minmax(0,1fr)}.manager-row{flex-direction:column;align-items:stretch;gap:10px}.manager-head,#addForm,.manager-tabs{padding-left:16px;padding-right:16px}.manager-list{padding:0 16px 16px}.toast{left:14px;right:14px;bottom:14px;justify-content:space-between}}
+    @media(max-width:699px){.sector{grid-template-columns:minmax(0,1fr);gap:16px;padding:26px 0}.intro{padding-bottom:16px}.person-count{font-size:17px}.person-name{font-size:14px;height:92px}.deck-controls{gap:10px}.deck-dots button{width:22px}.deck-link{font-size:14px}.chip button{width:36px;height:38px}.add-person{height:38px}.activity-form{grid-template-columns:minmax(0,1fr)}.manager-row{flex-direction:column;align-items:stretch;gap:10px}.manager-head,#addForm,.manager-tabs{padding-left:16px;padding-right:16px}.manager-list{padding:0 16px 16px}.toast{left:14px;right:14px;bottom:14px;justify-content:space-between}}
     @media(prefers-reduced-motion:reduce){.rise .stack{animation:none}.toast,.slide{transition:none}}
   </style>
 </head>
@@ -82,7 +82,7 @@
   <header class="dark">
     <div class="topbar"><a class="logo" href="https://www.openeconomics.eu"><img src="assets/logo-white.svg" alt="OpenEconomics" width="190" height="24"></a><div class="sync" id="saveind"><i></i><span id="savetxt">connessione…</span></div><button class="button pop" id="openManager" type="button" disabled>Gestisci attività</button></div>
     <div class="setup-banner" id="setupBanner" hidden>Modalità locale: le modifiche restano su questo browser e non sono condivise.</div>
-    <div class="load"><div class="intro"><h1>Evaluation Center of Excellence</h1><p id="summary">Caricamento…</p><div class="alerts" id="alerts"></div></div><section class="deck chart-theme" id="deck" aria-label="Statistiche"><div class="deck-head"><h2 id="deckTitle"></h2><div class="deck-controls"><div class="deck-dots" id="deckDots" role="group" aria-label="Scegli la statistica"></div><button class="deck-link" id="deckPause" type="button"></button><a class="deck-link" href="stats.html">Tutte le statistiche</a></div></div><div class="slides" id="slides"><div class="slide" data-slide="people"><div class="people rise" id="people" role="group" aria-label="Attività per persona: scegli una persona per vedere solo le sue"></div></div></div></section></div>
+    <div class="load"><div class="intro"><h1>Evaluation Center of Excellence</h1><p id="summary">Caricamento…</p><div class="alerts" id="alerts"></div></div><section class="deck chart-theme" id="deck" aria-label="Statistiche"><div class="deck-head"><h2 id="deckTitle"></h2><div class="deck-controls"><div class="deck-dots" id="deckDots" role="group" aria-label="Scegli la statistica"></div><a class="deck-link" href="stats.html">Tutte le statistiche</a></div></div><div class="slides" id="slides"><div class="slide" data-slide="people"><div class="people rise" id="people" role="group" aria-label="Attività per persona: scegli una persona per vedere solo le sue"></div></div></div></section></div>
   </header>
   <main>
     <div class="toolbar"><label class="search"><input id="taskSearch" type="search" placeholder="Cerca un'attività o una persona" aria-label="Cerca un'attività o una persona" autocomplete="off"></label><div class="filters" id="filters" role="group" aria-label="Filtra attività"></div><button class="picked-chip" id="clearPerson" type="button" hidden></button><div class="views" role="group" aria-label="Vista"><button type="button" data-view-mode="matrix">Griglia</button><button type="button" data-view-mode="cards">Schede</button><button type="button" data-view-mode="rings">Cerchi</button></div></div>
@@ -345,19 +345,18 @@
 
     // --- Rotating statistics ---------------------------------------------------
     const DECK=[{id:"people",title:"Attività per persona"},...SLIDES],DECK_MS=4000;
-    let deckAt=0,deckTimer=null,deckPaused=matchMedia("(prefers-reduced-motion:reduce)").matches;
+    let deckAt=0,deckTimer=null;const deckStill=matchMedia("(prefers-reduced-motion:reduce)");
     function buildDeck(){
       $("slides").insertAdjacentHTML("beforeend",SLIDES.map(s=>'<div class="slide" data-slide="'+s.id+'"></div>').join(""));
       $("deckDots").innerHTML=DECK.map((s,i)=>'<button type="button" data-go="'+i+'" aria-label="'+s.title+'" title="'+s.title+'"></button>').join("");
       $("deckDots").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)showSlide(+b.dataset.go);});
-      $("deckPause").addEventListener("click",()=>{deckPaused=!deckPaused;showSlide(deckAt);});
       // Wait while someone is reading or using the panel, or cannot see it.
       ["pointerenter","pointerleave","focusin","focusout"].forEach(t=>$("deck").addEventListener(t,()=>setTimeout(runDeck)));
       document.addEventListener("visibilitychange",runDeck);
       showSlide(0);
     }
     function showSlide(i){
-      deckAt=i%DECK.length;$("deckTitle").textContent=DECK[deckAt].title;$("deckPause").textContent=deckPaused?"Riprendi":"Pausa";
+      deckAt=i%DECK.length;$("deckTitle").textContent=DECK[deckAt].title;
       [...$("slides").children].forEach((s,n)=>{s.classList.toggle("on",n===deckAt);s.inert=n!==deckAt;});
       [...$("deckDots").children].forEach((b,n)=>b.setAttribute("aria-current",n===deckAt));
       runDeck();
@@ -365,7 +364,7 @@
     function runDeck(){
       clearTimeout(deckTimer);
       const busy=matchMedia("(hover:hover)").matches&&$("deck").matches(":hover")||$("deck").querySelector(":focus-visible");
-      if(!deckPaused&&!busy&&!document.hidden)deckTimer=setTimeout(()=>showSlide(deckAt+1),DECK_MS);
+      if(!deckStill.matches&&!busy&&!document.hidden)deckTimer=setTimeout(()=>showSlide(deckAt+1),DECK_MS);
     }
     function renderDeck(){
       const data={active:current(),archived:archived()};
