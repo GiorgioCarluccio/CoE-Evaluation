@@ -17,12 +17,11 @@ function columns(rows){
   return '<div class="columns">'+rows.map(r=>'<div class="column" data-tip="'+escapeHtml((r.long||r.label)+": "+nAct(r.n))+'"><span class="column-plot"><b>'+r.n+'</b><i style="height:'+r.n/max*100+'%"></i></span><span class="column-label">'+escapeHtml(r.label)+"</span></div>").join("")+"</div>";
 }
 // Numbers are printed in the cells, so the chart is its own table.
-function heat(caption,rows,cols,value,tip){
-  const max=Math.max(1,...rows.flatMap(r=>cols.map(c=>value(r,c)||0)));
+function heat(caption,rows,cols,value,tip,max=Math.max(1,...rows.flatMap(r=>cols.map(c=>value(r,c)||0)))){
   return '<div class="heat-scroll" tabindex="0" role="region" aria-label="'+escapeHtml(caption)+'"><table class="heat"><caption class="sr-only">'+escapeHtml(caption)+'</caption><thead><tr><td></td>'+cols.map(c=>'<th scope="col"><span>'+escapeHtml(c.label)+"</span></th>").join("")+"</tr></thead><tbody>"+
     rows.map(r=>'<tr><th scope="row">'+escapeHtml(r.label)+"</th>"+cols.map(c=>{
       const n=value(r,c);if(n===null)return '<td class="self"></td>';if(!n)return "<td></td>";
-      const mix=Math.round(12+n/max*88);return '<td style="background:color-mix(in srgb,var(--brand) '+mix+"%,#fff);color:"+(mix>=60?"#fff":"#000")+'" data-tip="'+escapeHtml(tip(r,c,n))+'">'+n+"</td>";
+      const mix=Math.round(12+n/max*88);return '<td class="value'+(mix>=60?" high":mix>=50?" mid":"")+'" style="--mix:'+mix+'%" data-tip="'+escapeHtml(tip(r,c,n))+'">'+n+"</td>";
     }).join("")+"</tr>").join("")+"</tbody></table></div>";
 }
 const table=(head,rows)=>'<details class="data-table"><summary>Vedi i numeri</summary><div class="table-scroll"><table><thead><tr>'+head.map(h=>'<th scope="col">'+escapeHtml(h)+"</th>").join("")+"</tr></thead><tbody>"+rows.map(r=>"<tr>"+r.map((c,i)=>i?"<td>"+escapeHtml(c)+"</td>":'<th scope="row">'+escapeHtml(c)+"</th>").join("")+"</tr>").join("")+"</tbody></table></div></details>";
@@ -52,12 +51,21 @@ function monthRows(archived){
     return {label:d.toLocaleDateString("it-IT",{month:"short"}),long:d.toLocaleDateString("it-IT",{month:"long",year:"numeric"}),n:dates.filter(x=>index(x)===m).length};
   });
 }
+const areaCols=()=>AREAS.map(s=>({id:s.id,label:s.name})),personCols=()=>PEOPLE.map(p=>({id:p,label:firstName(p)}));
+const inArea=(active,s,p)=>active.filter(a=>a.area===s&&a.people.includes(p)).length;
+const personArea=active=>heat("Attività per persona e mercato",areaCols(),personCols(),(s,p)=>inArea(active,s.id,p.id),(s,p,n)=>personName(p.id)+", "+s.label+": "+nAct(n));
+// Share of each person's activities, as a whole number out of 100.
+function personShare(active){
+  const total=Object.fromEntries(PEOPLE.map(p=>[p,active.filter(a=>a.people.includes(p)).length]));
+  return heat("Percentuale delle attività di ogni persona per mercato",areaCols(),personCols(),(s,p)=>total[p.id]?Math.round(inArea(active,s.id,p.id)/total[p.id]*100):0,(s,p,n)=>personName(p.id)+", "+s.label+": "+n+"% ("+inArea(active,s.id,p.id)+" su "+total[p.id]+")",100);
+}
 const none='<p class="chart-empty">Nessun dato al momento</p>';
 
 // --- Homepage panel: one simple chart per slide -------------------------------
 export const SLIDES=[
   {id:"status",title:"Attività per stato",html:({active})=>bars(statusRows(active))},
   {id:"areas",title:"Attività per mercato",html:({active})=>bars(areaRows(active).map(r=>({label:r.label,n:r.list.length})))},
+  {id:"person-area",title:"Persone e mercati",html:({active})=>personArea(active).replace(' tabindex="0"',"")},
   {id:"teams",title:"Attività per numero di persone assegnate",html:({active})=>active.length?columns(teamRows(active)):none},
   {id:"pairs",title:"Chi lavora più spesso insieme",html:({active})=>{const rows=pairRows(active).slice(0,6);return rows.length?bars(rows):none;}},
   {id:"months",title:"Attività archiviate per mese",html:({archived})=>{const rows=monthRows(archived);return rows.length?columns(rows):none;}}
@@ -76,6 +84,7 @@ export const CHARTS=[
   {id:"status",title:"Attività per stato",note:"Dalla fase iniziale al completamento.",html:({active})=>{const rows=statusRows(active);return bars(rows.map(r=>({...r,parts:[{id:r.id,n:r.n}]})))+table(["Stato","Attività"],rows.map(r=>[r.label,r.n]));}},
   {id:"teams",title:"Quante persone per attività",note:"Numero di attività per dimensione del gruppo di lavoro.",html:({active})=>{const rows=teamRows(active);return active.length?columns(rows)+'<p class="axis-name">Persone assegnate</p>'+table(["Persone assegnate","Attività"],rows.map(r=>[r.label,r.n])):none;}},
   {id:"months",title:"Attività archiviate per mese",note:"Conta la data di archiviazione, che può essere successiva alla fine del lavoro.",html:({archived})=>{const rows=monthRows(archived);return rows.length?columns(rows)+table(["Mese","Attività archiviate"],rows.map(r=>[r.long,r.n])):none;}},
-  {id:"person-area",title:"Persone e mercati",note:"Numero di attività di ogni persona in ciascun mercato.",wide:true,html:({active})=>heat("Attività per persona e mercato",AREAS.map(s=>({id:s.id,label:s.name})),PEOPLE.map(p=>({id:p,label:firstName(p)})),(s,p)=>active.filter(a=>a.area===s.id&&a.people.includes(p.id)).length,(s,p,n)=>personName(p.id)+", "+s.label+": "+nAct(n))},
-  {id:"pairs",title:"Chi lavora con chi",note:"Numero di attività in comune per ogni coppia di persone.",wide:true,html:({active})=>{const list=PEOPLE.map(p=>({id:p,label:firstName(p)}));return heat("Attività in comune fra le persone",list,list,(a,b)=>a.id===b.id?null:shared(active,a.id,b.id),(a,b,n)=>personName(a.id)+" e "+personName(b.id)+": "+nAct(n)+" in comune");}}
+  {id:"person-area",title:"Persone e mercati",note:"Numero di attività di ogni persona in ciascun mercato.",wide:true,html:({active})=>personArea(active)},
+  {id:"person-share",title:"Come si divide il lavoro di ogni persona",note:"Percentuale delle attività di ogni persona in ciascun mercato. Ogni colonna somma a 100, salvo arrotondamenti.",wide:true,html:({active})=>personShare(active)},
+  {id:"pairs",title:"Chi lavora con chi",note:"Numero di attività in comune per ogni coppia di persone.",wide:true,html:({active})=>{const list=personCols();return heat("Attività in comune fra le persone",list,list,(a,b)=>a.id===b.id?null:shared(active,a.id,b.id),(a,b,n)=>personName(a.id)+" e "+personName(b.id)+": "+nAct(n)+" in comune");}}
 ];
