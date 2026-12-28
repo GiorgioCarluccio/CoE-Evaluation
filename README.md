@@ -1,10 +1,11 @@
 # Evaluation Center of Excellence · OpenEconomics
 
-Live dashboard to allocate people to activities, with shared real-time state. On screens at least 1000px wide, **Griglia** shows activities as rows and people as columns: click a cell to assign or remove someone (arrow keys move between cells). **Schede**, which replaces the grid on narrower screens, shows one card per activity: choose **+ Persona** to assign someone and the **×** beside a name to remove them. **Cerchi** shows two linked sunburst charts, one from markets to activities to people, the other from people to activities: click a slice to enlarge it, the centre to go back. The blocks at the top show how many activities each person has; click a person to see only theirs. Search and filters (status, activities without people) make workload easy to scan. Assignment, status and archive changes can be undone from the message that appears for a few seconds afterwards.
+Live dashboard to allocate people to activities, with shared real-time state. On screens at least 1000px wide, **Griglia** shows activities as rows and people as columns: click a cell to assign or remove someone (arrow keys move between cells). **Schede**, which replaces the grid on narrower screens, shows one card per activity: choose **+ Persona** to assign someone and the **×** beside a name to remove them. **Cerchi** shows two linked sunburst charts, one from markets to activities to people, the other from people to activities: click a slice to enlarge it, the centre to go back. Click a person's name at the top of a grid column to see only their activities; click it again, or the green label in the toolbar, to see everything. The panel at the top rotates through six statistics, one every 4 seconds; it waits while the pointer is on it, and **Pausa** stops it. **Tutte le statistiche** opens the full page. Search and filters (status, activities without people) make workload easy to scan. Assignment, status and archive changes can be undone from the message that appears for a few seconds afterwards.
 
 Use **Gestisci attività** to add, rename, move to another sector, archive or restore activities. Archiving hides an activity but keeps its people and status; only archived activities can be deleted permanently.
 
-The published page is [`index.html`](index.html).
+The published pages are [`index.html`](index.html) and [`stats.html`](stats.html) (read-only statistics). Both use the files in `assets/`:
+`shared.js` (Firebase config, people, statuses, sectors), `charts.js` and `charts.css` (statistics) and `base.css` (common styles).
 
 - **Viewers**: open the public URL and see the current allocation, updating live.
 - **Editing**: anyone can assign or remove people directly from each activity card — changes sync to everyone instantly.
@@ -44,9 +45,9 @@ In **Realtime Database → Rules**, paste this and **Publish**:
 > internal team tool where anyone may edit. To later restrict editing, replace `.write`
 > with an auth condition and add Firebase Auth.
 
-## 2. Paste the config into `index.html`
+## 2. Paste the config into `assets/shared.js`
 
-Near the top of the `<script type="module">` block there is a `firebaseConfig` object with
+Near the top of the file there is a `firebaseConfig` object with
 `PASTE_…` placeholders. Replace it with the values from step 1. These values are **public**
 and safe to commit (security is enforced by the database rules above).
 
@@ -74,7 +75,7 @@ Share that URL with external users for read/monitor; they can also edit (open ed
 - `allocation/v4` is created automatically from `allocation/v3` the first time the new page is opened.
   `v3` is then left untouched as a backup and is no longer read.
 - Activities are managed in the page. The `SEED` list in `index.html` is only used for that first copy;
-  people and sectors are still defined in the code.
+  people and sectors are defined in `assets/shared.js`.
 - On 23 December 2026, 32 past activities were added to the archive: 8 from `allocation/v3` and 24 rebuilt from
   git history and `allocation/history`. People and status are included only where they were recorded.
 - A log of changes is kept in `allocation/history`.

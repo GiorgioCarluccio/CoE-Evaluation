@@ -7,31 +7,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..700&family=Hedvig+Letters+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/charts.css">
   <style>
-    /* OpenEconomics tokens. The five status shades run from light to dark as work advances. */
-    :root{--deep:#270065;--brand:#4400b3;--violet:#6e1aff;--soft:#b991ff;--tint:#efe5ff;--lime:#b9ff69;--lime-tint:#efffdc;--ink:#000;--text:#545454;--line:#d2d2d2;--panel:#f1f1f1;--danger:#a3154b;
-      --serif:"Hedvig Letters Serif",Georgia,serif;--sans:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",Arial,sans-serif;
-      --gutter:clamp(16px,2.6vw,56px);--label:clamp(400px,31vw,720px);--gap:clamp(2px,.35vw,8px)}
-    *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.45 var(--sans)}
-    button,select,input{font:inherit;color:inherit;border-radius:0}button{cursor:pointer}[hidden]{display:none!important}
-    :focus-visible{outline:3px solid var(--violet);outline-offset:2px}.dark :focus-visible{outline-color:var(--lime)}
-    .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-
-    .dark{background:var(--deep);color:#fff}
-    .topbar{display:flex;align-items:center;gap:20px;padding:16px var(--gutter)}.logo{display:block;margin-right:auto}.logo img{display:block;height:24px;width:auto}
-    .sync{display:flex;align-items:center;gap:8px;font-size:14px;color:#d9c1ff;white-space:nowrap}.sync i{width:8px;height:8px;background:var(--lime)}.sync.offline i{background:#ff8dff}
-    .button{border:1px solid var(--brand);padding:9px 16px;background:#fff;color:var(--brand);font-size:15px;font-weight:600;white-space:nowrap}.button:hover{background:var(--tint)}.button.primary{background:var(--brand);color:#fff}.button.primary:hover{background:var(--deep)}.button.danger{border-color:var(--danger);color:var(--danger)}.button.danger:hover{background:#fdeaf1}.button.pop{border-color:var(--lime);background:var(--lime);color:#000}.button.pop:hover{background:#dfffbb}.button:disabled{opacity:.5;cursor:default}
-    .setup-banner{padding:10px var(--gutter);background:#fff751;color:#262500}
-
     /* Workload: the columns line up with the grid below */
-    .load{display:grid;grid-template-columns:var(--label) minmax(0,1fr);padding:clamp(20px,2.6vw,44px) var(--gutter) 0;align-items:end}
+    .load{display:grid;grid-template-columns:var(--label) minmax(0,1fr);padding:clamp(12px,1.4vw,24px) var(--gutter) 0;align-items:end}
     .intro{padding:0 32px 26px 0;align-self:center}.intro h1{margin:0 0 14px;font:400 clamp(36px,3.7vw,68px)/1.02 var(--serif);letter-spacing:-.015em}.intro p{margin:0;color:#d9c1ff;font-size:17px}
     .alerts{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:10px}.alerts button{border:0;padding:3px 0;background:none;color:var(--lime);font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.alerts button:hover{text-decoration-thickness:3px}
     .people{display:grid;grid-template-columns:repeat(17,minmax(0,1fr))}
     .person{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;min-width:0;height:100%;padding:8px calc(var(--gap)/2) 12px;border:0;background:none;color:#fff;text-align:center}
     .person-count{font:400 22px/1 var(--serif);margin-bottom:8px}.stack{display:flex;flex-direction:column-reverse;gap:3px;border-bottom:1px solid #8742ff;padding-bottom:3px;min-height:4px}.stack i{display:block;height:var(--unit,12px);background:var(--soft)}
-    .person-name{align-self:center;height:146px;margin-top:10px;writing-mode:vertical-rl;transform:rotate(180deg);text-align:right;font-size:15px;line-height:1.1;white-space:nowrap;color:#efe5ff}
+    .person-name{align-self:center;height:98px;margin-top:10px;writing-mode:vertical-rl;transform:rotate(180deg);text-align:right;font-size:15px;line-height:1.1;white-space:nowrap;color:#efe5ff}
     .person:hover{background:#340088}.person[aria-pressed="true"]{background:#4400b3}.person[aria-pressed="true"] .stack i{background:var(--lime)}.person[aria-pressed="true"] .person-name{color:#fff;font-weight:700}.person.idle .person-count,.person.idle .person-name{color:#d9c1ff}
+    /* Rotating statistics: slides share one grid cell, so the height never changes */
+    .deck-head{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;margin-bottom:12px;padding-left:calc(var(--gap)/2)}.deck-head h2{flex:1 1 auto;margin:0;font:400 23px/1.2 var(--serif)}.deck-controls{display:flex;align-items:center;gap:14px}
+    .deck-dots{display:flex}.deck-dots button{width:24px;height:28px;padding:0;border:0;background:none;display:grid;place-items:center}.deck-dots button::before{content:"";width:10px;height:10px;box-shadow:inset 0 0 0 2px var(--soft)}.deck-dots button:hover::before{background:var(--soft)}.deck-dots button[aria-current="true"]::before{background:var(--lime);box-shadow:none}
+    .deck-link{border:0;padding:3px 0;background:none;color:var(--lime);font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.deck-link:hover{text-decoration-thickness:3px}#deckPause{min-width:62px;text-align:left}.deck-link{white-space:nowrap}
+    .slides{display:grid}.slide{grid-area:1/1;min-width:0;visibility:hidden;opacity:0}.slide.on{visibility:visible;opacity:1;transition:opacity .35s}.slide[data-slide="people"]{align-self:end}.slide:not([data-slide="people"]){align-self:center;padding:0 0 22px;color:#efe5ff}.slide b{color:#fff}
     .rise .stack{animation:rise .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*28ms);transform-origin:bottom}@keyframes rise{from{transform:scaleY(0)}}
 
     .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:14px var(--gutter);background:var(--panel)}
@@ -39,14 +31,12 @@
     .filters{display:flex;flex-wrap:wrap;gap:2px}.filter{display:inline-flex;align-items:center;gap:7px;border:0;padding:8px 11px;background:none;font-size:15px;white-space:nowrap}.filter:hover{background:#e7e7e7}.filter[aria-pressed="true"]{background:var(--brand);color:#fff;font-weight:600}.filter[aria-pressed="true"] .swatch{outline:1px solid #fff}
     .picked-chip{border:0;padding:8px 12px;background:var(--lime);font-weight:600}.picked-chip:hover{background:#d5ffa4}
     .views{display:flex;margin-left:auto;border:1px solid var(--brand)}.views button{border:0;padding:8px 15px;background:#fff;color:var(--brand);font-size:15px;font-weight:600}.views button[aria-pressed="true"]{background:var(--brand);color:#fff}
-    .swatch{flex:none;display:inline-block;width:11px;height:11px;background:var(--shade)}
-    [data-status="early-stage"]{--shade:#fff;--edge:#8742ff}[data-status="iniziata"]{--shade:#b991ff}[data-status="ongoing"]{--shade:#8742ff}[data-status="near-complete"]{--shade:#4400b3}[data-status="done"]{--shade:#270065}
-    .swatch,.mark{box-shadow:inset 0 0 0 2px var(--edge,transparent)}
     .status-field{display:flex;align-items:center;gap:7px}.status-field select{min-width:0;border:1px solid transparent;padding:5px 2px;background:transparent;font-size:14px;color:var(--text);cursor:pointer}.status-field select:hover{border-color:var(--line);background:#fff;color:#000}
 
     /* Grid view */
     .matrix{width:calc(100% - 2*var(--gutter));margin:0 var(--gutter) 64px;border-collapse:separate;border-spacing:0;table-layout:fixed}
-    .matrix thead th{position:sticky;top:0;z-index:5;height:38px;padding:0;background:#fff;border-bottom:2px solid var(--deep);font-size:14px;font-weight:600;color:var(--deep);text-align:center}.matrix thead th:nth-child(-n+2){text-align:left;font-weight:400;color:var(--text)}
+    .matrix thead th{position:sticky;top:0;z-index:5;height:112px;padding:0;vertical-align:bottom;background:#fff;border-bottom:2px solid var(--deep);font-size:14px;font-weight:600;color:var(--deep);text-align:center}.matrix thead th:nth-child(-n+2){padding-bottom:9px;text-align:left;font-weight:400;color:var(--text)}
+    .head-pick{display:flex;align-items:center;justify-content:flex-start;width:100%;height:110px;padding:9px 0;border:0;background:none;writing-mode:vertical-rl;transform:rotate(180deg);font-weight:600;line-height:1;white-space:nowrap}.head-pick:hover{text-decoration:underline;text-underline-offset:3px}.head-pick:focus-visible{outline-offset:-3px}
     .sector-row th,.sector-row td{padding:30px 0 9px;border-bottom:1px solid var(--deep);text-align:left;vertical-align:baseline}.sector-row th{font:400 25px/1.1 var(--serif);color:var(--deep)}.sector-row td{color:var(--text);font-size:15px;padding-left:calc(var(--gap)/2)}
     .row>*{height:42px;padding:0;border-bottom:1px solid #e7e7e7}.row th{padding:7px 16px 7px 0;text-align:left;font-weight:500;line-height:1.25;overflow-wrap:anywhere}.row:hover>*{background:#f8f4ff}
     .row td[data-col]{border-left:1px solid #f1f1f1}
@@ -81,15 +71,15 @@
 
     @media(min-width:1000px) and (max-width:1559px){.filters{order:1;flex-basis:100%}}
     @media(max-width:999px){.load{grid-template-columns:minmax(0,1fr)}.intro{padding-right:0}.views{margin-left:0}.views [data-view-mode="matrix"]{display:none}.rings{grid-template-columns:minmax(0,1fr)}.ring-plot{width:min(100%,720px)}.ring-centre b{font-size:clamp(22px,6vw,44px)}.ring-centre.zoomed b{font-size:clamp(10px,2.6vw,16px)}.ring-centre span{font-size:clamp(11px,2.2vw,14px)}.toolbar{gap:12px}.search{flex-basis:100%;max-width:none}.filters{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(-1*var(--gutter));padding:0 var(--gutter) 4px;scrollbar-width:thin}}
-    @media(max-width:699px){.sector{grid-template-columns:minmax(0,1fr);gap:16px;padding:26px 0}.sync{font-size:0;gap:0}.sync i{width:10px;height:10px}.topbar{gap:14px}.logo img{height:18px}.intro{padding-bottom:16px}.person-count{font-size:17px}.person-name{font-size:14px;height:136px}.chip button{width:36px;height:38px}.add-person{height:38px}.activity-form{grid-template-columns:minmax(0,1fr)}.manager-row{flex-direction:column;align-items:stretch;gap:10px}.manager-head,#addForm,.manager-tabs{padding-left:16px;padding-right:16px}.manager-list{padding:0 16px 16px}.toast{left:14px;right:14px;bottom:14px;justify-content:space-between}}
-    @media(prefers-reduced-motion:reduce){.rise .stack{animation:none}.toast{transition:none}}
+    @media(max-width:699px){.sector{grid-template-columns:minmax(0,1fr);gap:16px;padding:26px 0}.intro{padding-bottom:16px}.person-count{font-size:17px}.person-name{font-size:14px;height:92px}.deck-controls{gap:10px}.deck-dots button{width:22px}.deck-link{font-size:14px}#deckPause{min-width:56px}.chip button{width:36px;height:38px}.add-person{height:38px}.activity-form{grid-template-columns:minmax(0,1fr)}.manager-row{flex-direction:column;align-items:stretch;gap:10px}.manager-head,#addForm,.manager-tabs{padding-left:16px;padding-right:16px}.manager-list{padding:0 16px 16px}.toast{left:14px;right:14px;bottom:14px;justify-content:space-between}}
+    @media(prefers-reduced-motion:reduce){.rise .stack{animation:none}.toast,.slide{transition:none}}
   </style>
 </head>
 <body>
   <header class="dark">
     <div class="topbar"><a class="logo" href="https://www.openeconomics.eu"><img src="assets/logo-white.svg" alt="OpenEconomics" width="190" height="24"></a><div class="sync" id="saveind"><i></i><span id="savetxt">connessione…</span></div><button class="button pop" id="openManager" type="button" disabled>Gestisci attività</button></div>
     <div class="setup-banner" id="setupBanner" hidden>Modalità locale: le modifiche restano su questo browser e non sono condivise.</div>
-    <div class="load"><div class="intro"><h1>Evaluation Center of Excellence</h1><p id="summary">Caricamento…</p><div class="alerts" id="alerts"></div></div><div class="people rise" id="people" role="group" aria-label="Attività per persona: scegli una persona per vedere solo le sue"></div></div>
+    <div class="load"><div class="intro"><h1>Evaluation Center of Excellence</h1><p id="summary">Caricamento…</p><div class="alerts" id="alerts"></div></div><section class="deck chart-theme" id="deck" aria-label="Statistiche"><div class="deck-head"><h2 id="deckTitle"></h2><div class="deck-controls"><div class="deck-dots" id="deckDots" role="group" aria-label="Scegli la statistica"></div><button class="deck-link" id="deckPause" type="button"></button><a class="deck-link" href="stats.html">Tutte le statistiche</a></div></div><div class="slides" id="slides"><div class="slide" data-slide="people"><div class="people rise" id="people" role="group" aria-label="Attività per persona: scegli una persona per vedere solo le sue"></div></div></div></section></div>
   </header>
   <main>
     <div class="toolbar"><label class="search"><input id="taskSearch" type="search" placeholder="Cerca un'attività o una persona" aria-label="Cerca un'attività o una persona" autocomplete="off"></label><div class="filters" id="filters" role="group" aria-label="Filtra attività"></div><button class="picked-chip" id="clearPerson" type="button" hidden></button><div class="views" role="group" aria-label="Vista"><button type="button" data-view-mode="matrix">Griglia</button><button type="button" data-view-mode="cards">Schede</button><button type="button" data-view-mode="rings">Cerchi</button></div></div>
@@ -109,17 +99,8 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, onValue, get, update, push, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-    const firebaseConfig={apiKey:"AIzaSyBsD8LGRqdQcAVVbEX4qew5G04PSXTsPEs",authDomain:"coe-evaluation.firebaseapp.com",databaseURL:"https://coe-evaluation-default-rtdb.europe-west1.firebasedatabase.app",projectId:"coe-evaluation",storageBucket:"coe-evaluation.firebasestorage.app",messagingSenderId:"900172925768",appId:"1:900172925768:web:82851174053615b148c17d"};
-    const isConfigured=!JSON.stringify(firebaseConfig).includes("PASTE_");
-
-    // --- People, statuses, sectors -------------------------------------------
-    const PEOPLE=["JP","TS","LM","AB","EC","DA","FM","FC","MB","RM","SF","RS","IC","IN","CT","DF","PM"];
-    const NAMES={JP:"John Paton",TS:"Thomas Steinkuhler",LM:"Leonardo Mancini",AB:"Alessia Balla",EC:"Emanuela Chessa",DA:"Davide Antonelli",FM:"Federico Meschini",FC:"Filippo Chiacchierini",MB:"Marco Benini",RM:"Raul De Maio",SF:"Sara Fiorini",RS:"Riccardo Scialla",IC:"Ivan Ciolli",IN:"Inespia Cafaro",CT:"Chiara Tozzi",DF:"Domenico Fuoco",PM:"Pierfrancesco Mercuri"};
-    const STATUSES=[{id:"early-stage",label:"Fase iniziale"},{id:"iniziata",label:"Iniziata"},{id:"ongoing",label:"In corso"},{id:"near-complete",label:"Quasi completata"},{id:"done",label:"Completata"}];
-    const STATUS_LABEL=Object.fromEntries(STATUSES.map(s=>[s.id,s.label]));
-    const SECTORS=[{id:"pac-pal-centro-sud",name:"PAC, PAL Centro e Sud",partners:["Nardone","Arrigoni"]},{id:"pal-nord",name:"PAL Nord",partners:["Uboldi","De Sanctis"]},{id:"sport-finance-culture",name:"Sport, Finance, Culture",partners:["Ferrarese"]},{id:"enel-terna",name:"Enel & Terna",partners:["Santarelli"]},{id:"industry-utilities",name:"Industry & utilities",partners:["Minotti"]},{id:"european-union",name:"European Union",partners:["Valenza"]}];
-    const INTERNAL="internal";
-    const AREA_LABEL={...Object.fromEntries(SECTORS.map(s=>[s.id,s.name])),[INTERNAL]:"Attività interne"};
+    import { firebaseConfig, isConfigured, PEOPLE, STATUSES, STATUS_LABEL, SECTORS, INTERNAL, AREA_LABEL, AREAS, STORE_KEY, escapeHtml, personName, firstName, count, nAct, parseActivities } from "./assets/shared.js";
+    import { SLIDES } from "./assets/charts.js";
 
     // Used once, to create the shared activity list from the old v3 data.
     // After that, activities are managed in the page, not here.
@@ -153,27 +134,15 @@
 
     // --- State ----------------------------------------------------------------
     // activities: { id: { name, area, status, order, archived, archivedAt, people: { JP: true } } }
-    const STORE_KEY="oe-assign-state-v4";
     let activities={},ready=false,rootRef=null,activitiesRef=null,historyRef=null,localMode=false;
     let connected=false,pending=0,migrating=false,activeFilter="all",searchTerm="",openPicker=null;
     let managerView="active",editingId=null,confirmId=null,undoAction=null,toastTimer=null;
     const $=id=>document.getElementById(id);
-    const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
     const fold=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
-    const personName=p=>NAMES[p]||p,count=(n,one,many)=>n+" "+(n===1?one:many),nAct=n=>n+" attività";
     const byOrder=(a,b)=>a.order-b.order||a.name.localeCompare(b.name,"it");
     const all=()=>Object.values(activities).sort(byOrder),current=()=>all().filter(a=>!a.archived),archived=()=>all().filter(a=>a.archived).sort((a,b)=>b.archivedAt-a.archivedAt||byOrder(a,b));
     const taskCountFor=p=>current().filter(a=>a.people.includes(p)).length;
 
-    // Ignore incomplete records and unknown people, areas or statuses.
-    function parseActivities(raw){
-      const out={};
-      Object.entries(raw||{}).forEach(([id,a])=>{
-        if(!a||typeof a.name!=="string")return;
-        out[id]={id,name:a.name,area:AREA_LABEL[a.area]?a.area:INTERNAL,status:STATUS_LABEL[a.status]?a.status:a.archived?"":"early-stage",order:Number(a.order)||0,archived:!!a.archived,archivedAt:Number(a.archivedAt)||0,people:PEOPLE.filter(p=>a.people?.[p])};
-      });
-      return out;
-    }
     function buildFromV3(v3){
       const out={};
       SEED.forEach(([id,name,area],order)=>{
@@ -265,7 +234,6 @@
     // --- Board ----------------------------------------------------------------
     // Three views of the same data: a people-by-activities grid (wide screens only),
     // cards, and two linked sunburst charts.
-    const AREAS=[...SECTORS,{id:INTERNAL,name:AREA_LABEL[INTERNAL],partners:[]}];
     const FILTERS=[{id:"all",label:"Tutte",test:()=>true},...STATUSES.map(s=>({id:s.id,label:s.label,status:true,test:a=>a.status===s.id})),{id:"unassigned",label:"Senza persone",test:a=>!a.people.length}];
     const taskMatches=a=>FILTERS.find(f=>f.id===activeFilter).test(a)&&(!pickedPerson||a.people.includes(pickedPerson))&&(!searchTerm||fold(a.name+" "+a.people.map(personName).join(" ")).includes(searchTerm));
     const wide=matchMedia("(min-width:1000px)");
@@ -295,8 +263,8 @@
     function fill(container,nodes){if(nodes.length!==container.children.length||nodes.some((n,i)=>container.children[i]!==n))container.replaceChildren(...nodes);}
 
     function buildBoard(){
-      $("people").innerHTML=PEOPLE.map((p,i)=>'<button class="person" type="button" data-pick="'+p+'" aria-pressed="false" style="--i:'+i+'"><span class="person-count"></span><span class="stack"></span><span class="person-name">'+escapeHtml(personName(p))+"</span></button>").join("");
-      $("matrix").insertAdjacentHTML("beforeend",'<colgroup><col style="width:calc(var(--label) - 158px)"><col style="width:158px">'+"<col>".repeat(PEOPLE.length)+'</colgroup><thead><tr><th scope="col">Attività</th><th scope="col">Stato</th>'+PEOPLE.map(p=>'<th scope="col" data-col="'+p+'"><abbr title="'+escapeHtml(personName(p))+'" style="text-decoration:none">'+p+"</abbr></th>").join("")+"</tr></thead>");
+      $("people").innerHTML=PEOPLE.map((p,i)=>'<button class="person" type="button" data-pick="'+p+'" aria-pressed="false" style="--i:'+i+'"><span class="person-count"></span><span class="stack"></span><span class="person-name">'+escapeHtml(firstName(p))+"</span></button>").join("");
+      $("matrix").insertAdjacentHTML("beforeend",'<colgroup><col style="width:calc(var(--label) - 158px)"><col style="width:158px">'+"<col>".repeat(PEOPLE.length)+'</colgroup><thead><tr><th scope="col">Attività</th><th scope="col">Stato</th>'+PEOPLE.map(p=>'<th scope="col" data-col="'+p+'"><button class="head-pick" type="button" data-pick="'+p+'" aria-pressed="false" title="Mostra solo le attività di '+escapeHtml(personName(p))+'">'+escapeHtml(firstName(p))+"</button></th>").join("")+"</tr></thead>");
       AREAS.forEach(s=>{
         const partners=s.partners.length?"Partner: "+s.partners.map(escapeHtml).join(", "):"";
         const body=document.createElement("tbody"),head=document.createElement("tr"),emptyRow=document.createElement("tr");
@@ -335,6 +303,7 @@
       document.querySelectorAll("[data-view-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.viewMode===shown));
       if(matrix){
         $("matrix").querySelectorAll(".picked").forEach(c=>c.classList.remove("picked"));
+        $("matrix").querySelectorAll("[data-pick]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pick===pickedPerson));
         if(pickedPerson)$("matrix").querySelectorAll('[data-col="'+pickedPerson+'"]').forEach(c=>c.classList.add("picked"));
         const lit=lightColumn.p;lightColumn(null);lightColumn(lit);syncRoving();
       }
@@ -358,19 +327,54 @@
     }
     function renderAll(){
       if(!ready)return;
-      renderBoard();renderFilters();renderLoad();
+      renderBoard();renderFilters();renderLoad();renderDeck();
       if(openPicker){if(activities[openPicker]&&!activities[openPicker].archived&&mode()==="cards"&&cards.get(openPicker)?.isConnected){renderPicker();positionPicker();}else closePicker();}
       if($("manager").open)renderManager();
     }
+    // Choosing the same person again removes the filter.
+    function pickPerson(p){
+      if(!p)return;pickedPerson=pickedPerson===p?null:p;renderAll();
+      // The header stays on screen while scrolling: go back to the first result.
+      if(mode()==="matrix"&&!$("matrix").hidden&&$("matrix").getBoundingClientRect().top<0)$("matrix").scrollIntoView();
+    }
     function setFilter(id){activeFilter=id;renderAll();}
     function resetSearch(){searchTerm="";$("taskSearch").value="";pickedPerson=null;}
+
+    // --- Rotating statistics ---------------------------------------------------
+    const DECK=[{id:"people",title:"Attività per persona"},...SLIDES],DECK_MS=4000;
+    let deckAt=0,deckTimer=null,deckPaused=matchMedia("(prefers-reduced-motion:reduce)").matches;
+    function buildDeck(){
+      $("slides").insertAdjacentHTML("beforeend",SLIDES.map(s=>'<div class="slide" data-slide="'+s.id+'"></div>').join(""));
+      $("deckDots").innerHTML=DECK.map((s,i)=>'<button type="button" data-go="'+i+'" aria-label="'+s.title+'" title="'+s.title+'"></button>').join("");
+      $("deckDots").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)showSlide(+b.dataset.go);});
+      $("deckPause").addEventListener("click",()=>{deckPaused=!deckPaused;showSlide(deckAt);});
+      // Wait while someone is reading or using the panel, or cannot see it.
+      ["pointerenter","pointerleave","focusin","focusout"].forEach(t=>$("deck").addEventListener(t,()=>setTimeout(runDeck)));
+      document.addEventListener("visibilitychange",runDeck);
+      showSlide(0);
+    }
+    function showSlide(i){
+      deckAt=i%DECK.length;$("deckTitle").textContent=DECK[deckAt].title;$("deckPause").textContent=deckPaused?"Riprendi":"Pausa";
+      [...$("slides").children].forEach((s,n)=>{s.classList.toggle("on",n===deckAt);s.inert=n!==deckAt;});
+      [...$("deckDots").children].forEach((b,n)=>b.setAttribute("aria-current",n===deckAt));
+      runDeck();
+    }
+    function runDeck(){
+      clearTimeout(deckTimer);
+      const busy=matchMedia("(hover:hover)").matches&&$("deck").matches(":hover")||$("deck").querySelector(":focus-visible");
+      if(!deckPaused&&!busy&&!document.hidden)deckTimer=setTimeout(()=>showSlide(deckAt+1),DECK_MS);
+    }
+    function renderDeck(){
+      const data={active:current(),archived:archived()};
+      SLIDES.forEach((s,i)=>{const el=$("slides").children[i+1],html=s.html(data);if(el.markup!==html){el.markup=html;el.innerHTML=html;}});
+    }
 
     // --- Rings (sunburst) view ------------------------------------------------
     // "markets": sector > activity > people. "people": person > activities.
     // One slice width is one assignment. Click a slice to enlarge it, click the
     // centre to go back. Pointing at a slice shows what it is linked to in both charts.
     const SVG="http://www.w3.org/2000/svg",TAU=Math.PI*2;
-    const RINGS={markets:{radii:[116,212,374,490],all:"Tutti i mercati"},people:{radii:[140,292,490],all:"Tutte le persone"}};
+    const RINGS={markets:{radii:[110,200,350,490],all:"Tutti i mercati"},people:{radii:[140,292,490],all:"Tutte le persone"}};
     // Used when a slice is too small for the full market name.
     const SHORT_AREA={"pac-pal-centro-sud":"PAC Sud","pal-nord":"Nord","sport-finance-culture":"Sport","enel-terna":"Enel","industry-utilities":"Ind.","european-union":"UE",[INTERNAL]:"Int."};
     const RING_HINT="Passa su una fetta per vedere i collegamenti. Cliccala per ingrandirla.";
@@ -378,7 +382,7 @@
     const chartMatches=a=>{const p=pickedPerson;pickedPerson=null;const ok=taskMatches(a);pickedPerson=p;return ok;};
     function ringData(kind){
       const list=current().filter(chartMatches),pair=(a,p)=>a.id+"|"+p;
-      if(kind==="markets")return AREAS.map(s=>({key:"s:"+s.id,label:s.name,area:s,kids:list.filter(a=>a.area===s.id).map(a=>({key:"a:"+a.id,label:a.name,act:a,kids:a.people.map(p=>({key:"a:"+a.id+"|"+p,label:p,person:p,act:a,links:[pair(a,p)]})),links:[pair(a,"")]}))})).filter(s=>s.kids.length);
+      if(kind==="markets")return AREAS.map(s=>({key:"s:"+s.id,label:s.name,area:s,kids:list.filter(a=>a.area===s.id).map(a=>({key:"a:"+a.id,label:a.name,act:a,kids:a.people.map(p=>({key:"a:"+a.id+"|"+p,label:firstName(p),leaf:true,person:p,act:a,links:[pair(a,p)]})),links:[pair(a,"")]}))})).filter(s=>s.kids.length);
       return PEOPLE.map(p=>({key:"p:"+p,label:personName(p),person:p,kids:list.filter(a=>a.people.includes(p)).map(a=>({key:"p:"+p+"|"+a.id,label:a.name,act:a,person:p,links:[pair(a,p)]}))})).filter(p=>p.kids.length);
     }
     function buildRings(){
@@ -451,16 +455,16 @@
       const width=r.svg.clientWidth;if(!width)return;
       const size=(width<520?11:width<800?12:14)*1000/width,[v0,v1]=r.view,scale=TAU/(v1-v0),clipped=l=>!l||l.some(t=>t.endsWith("…"));
       const fit=(n,t,pad=.7)=>{const arc=Math.min(TAU,(n.x1-v0)*scale)-Math.max(0,(n.x0-v0)*scale),r0=r.radii[n.depth];return arc<1e-3||(arc>TAU*.98&&n.kids?.length)?null:fitLabel(t,r.radii[n.depth+1]-r0-size*pad,arc*r0*1.04,size);};
-      // People on the outer ring: full names only if every one fits, otherwise initials.
-      const leaves=r.nodes.filter(n=>n.label===n.person&&n.x1>v0+1e-6&&n.x0<v1-1e-6),fullNames=leaves.every(n=>!clipped(fit(n,personName(n.person))));
+      // People on the outer ring: full names only if every one fits, otherwise first names.
+      const leaves=r.nodes.filter(n=>n.leaf&&n.x1>v0+1e-6&&n.x0<v1-1e-6),fullNames=leaves.every(n=>!clipped(fit(n,personName(n.person))));
       r.nodes.forEach(n=>{
         const g=r.els.get(n.key),a0=Math.max(0,(n.x0-v0)*scale),a1=Math.min(TAU,(n.x1-v0)*scale),arc=a1-a0;
         n.shown=arc>1e-3;g.style.display=n.shown?"":"none";if(!n.shown)return;
         const r0=r.radii[n.depth],r1=r.radii[n.depth+1],mid=(a0+a1)/2,rm=(r0+r1)/2,[path,text]=g.children;
         path.setAttribute("d",arcPath(a0,a1,r0,r1));
-        let lines=fit(n,n.label===n.person&&fullNames?personName(n.person):n.label);
+        let lines=fit(n,n.leaf&&fullNames?personName(n.person):n.label,n.leaf?.3:.7);
         if(n.area&&clipped(lines))lines=fit(n,SHORT_AREA[n.area.id],.2);
-        if(!n.act&&n.person&&width<520&&clipped(lines))lines=fit(n,n.person);
+        if(!n.act&&n.person&&clipped(lines))lines=fit(n,firstName(n.person),.3);
         const sign=JSON.stringify(lines);
         if(text.sign!==sign){text.sign=sign;text.replaceChildren(...(lines||[]).map(l=>{const t=document.createElementNS(SVG,"tspan");t.textContent=l;return t;}));}
         if(!lines)return;
@@ -574,11 +578,12 @@
         if(remove)removePerson(remove.dataset.remove,id);else if(e.target.closest('[data-key="add"]'))togglePicker(id);
       });
       document.querySelector("main").addEventListener("change",e=>{if(e.target.matches(".status-select"))setStatus(e.target.closest("[data-task]").dataset.task,e.target.value);});
-      $("people").addEventListener("click",e=>{const p=e.target.closest("[data-pick]")?.dataset.pick;if(!p)return;pickedPerson=pickedPerson===p?null:p;renderAll();});
+      $("people").addEventListener("click",e=>{pickPerson(e.target.closest("[data-pick]")?.dataset.pick);});
+      $("matrix").querySelector("thead").addEventListener("click",e=>pickPerson(e.target.closest("[data-pick]")?.dataset.pick));
       $("matrix").addEventListener("focusin",e=>{const c=e.target.closest(".cell");if(c){roving={id:c.closest(".row").dataset.task,person:c.dataset.cell};syncRoving();}});
       $("matrix").addEventListener("keydown",e=>{const c=e.target.closest(".cell");if(c&&moveCell(c,e.key))e.preventDefault();});
       $("matrix").addEventListener("pointerover",e=>lightColumn(e.target.closest("[data-col]")?.dataset.col||null));$("matrix").addEventListener("pointerleave",()=>lightColumn(null));
-      $("clearPerson").addEventListener("click",()=>{const p=pickedPerson;pickedPerson=null;renderAll();document.querySelector('[data-pick="'+p+'"]').focus({preventScroll:true});});
+      $("clearPerson").addEventListener("click",()=>{const p=pickedPerson;pickedPerson=null;renderAll();document.querySelector(mode()==="matrix"?'#matrix [data-pick="'+p+'"]':'[data-view-mode][aria-pressed="true"]').focus({preventScroll:true});});
       wide.addEventListener("change",renderAll);
       $("personPicker").addEventListener("click",e=>{const b=e.target.closest("[data-person]");if(b)assignPerson(b.dataset.person,openPicker);});
       document.addEventListener("pointerdown",e=>{if(openPicker&&!e.target.closest("#personPicker")&&!e.target.closest('[data-key="add"]'))closePicker();});
@@ -627,7 +632,7 @@
       onValue(ref(db,".info/connected"),s=>{connected=!!s.val();showSync();});
       onValue(rootRef,s=>{const v=s.val();if(v?.createdAt)setReady(v.activities);else migrate(db);},()=>bootLocal());
     }
-    buildBoard();buildRings();initEvents();
+    buildBoard();buildDeck();buildRings();initEvents();
     if(isConfigured){try{initFirebase();}catch{bootLocal();}}else bootLocal();
   </script>
 </body>
